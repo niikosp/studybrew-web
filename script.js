@@ -55,7 +55,7 @@ const photoViewer = document.querySelector('#photo-viewer');
 const photoViewerImage = photoViewer?.querySelector('img');
 const photoClose = photoViewer?.querySelector('.photo-close');
 
-document.querySelectorAll('.event-photo').forEach((photo) => {
+document.querySelectorAll('.event-photo, .mobile-photo').forEach((photo) => {
   photo.addEventListener('click', (event) => {
     if (!photoViewer || !photoViewerImage) return;
     event.preventDefault();

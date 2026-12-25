@@ -273,6 +273,24 @@ h3 {
   opacity: 0.8;
 }
 
+.mobile-gallery {
+  display: none;
+}
+
+.mobile-photo {
+  display: block;
+}
+
+.mobile-photo img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+}
+
+.mobile-photo:hover img {
+  opacity: 0.8;
+}
+
 .partner-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -744,6 +762,30 @@ input:focus {
   .footer-legal {
     flex-direction: column;
     gap: 8px;
+  }
+}
+
+@media (max-width: 600px) {
+  .mobile-gallery {
+    display: block;
+    padding: 0 0 34px;
+  }
+
+  .mobile-gallery h2 {
+    margin-bottom: 14px;
+    font-size: 1.5rem;
+  }
+
+  .mobile-gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .hero-media,
+  .event-grid,
+  .partner-grid {
+    display: none;
   }
 }
 
