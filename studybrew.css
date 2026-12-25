@@ -273,6 +273,38 @@ h3 {
   opacity: 0.8;
 }
 
+.partner-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.partner-card {
+  margin: 0;
+}
+
+.partner-card img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.partner-card figcaption {
+  display: flex;
+  flex-direction: column;
+  margin-top: 8px;
+}
+
+.partner-card strong {
+  font-size: 0.95rem;
+}
+
+.partner-card span {
+  color: var(--muted);
+  font-family: "Courier New", Courier, monospace;
+  font-size: 0.72rem;
+}
+
 .app-panel {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -644,6 +676,10 @@ input:focus {
 }
 
 @media (max-width: 700px) {
+  .partner-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
   .hero-grid,
   .app-panel,
   .contact-grid {
@@ -669,6 +705,10 @@ input:focus {
 }
 
 @media (max-width: 480px) {
+  .partner-grid {
+    grid-template-columns: 1fr;
+  }
+
   .container {
     width: min(960px, calc(100% - 28px));
   }
