@@ -1,453 +1,179 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="el">
 <head>
-    <!-- Google Analytics is loaded only after cookie consent, see cookie-consent.js -->
-
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Studybrew ☕ | Book your Study Spot</title>
-
-    <!--LINK PREVIEW-->
-    <meta property="og:title" content="Studybrew ☕ | Book your Study Spot">
-    <meta property="og:description" content="Κλείσε ατομικά ή ομαδικά spots στα καλύτερα study-friendly cafes της πόλης.">
-    <meta property="og:image" content="https://studybrew.gr/images/image_main_page.jpg"> 
-    <meta property="og:url" content="https://studybrew.gr">
-    <meta property="og:type" content="website">
-
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Studybrew ☕">
-    <meta name="twitter:description" content="Book your Study Spot.">
-    <meta name="twitter:image" content="https://studybrew.gr/images/image_main_page.jpg">   
-    
-    <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="fonts.css">
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
-    
-    <!-- Favicon -->
-    <link rel="icon" type="image/png" href="favicon./favicon-96x96.png" sizes="96x96" />
-    <link rel="icon" type="image/svg+xml" href="favicon./favicon.svg" />
-    <link rel="shortcut icon" href="favicon./favicon.ico" />
-    <link rel="apple-touch-icon" sizes="180x180" href="favicon./apple-touch-icon.png" />
-    <link rel="manifest" href="favicon./site.webmanifest" />
-    
-    <style>
-        /* Essential CSS fix to ensure the button works with the popup */
-        #email-popup {
-            display: none;
-            opacity: 0;
-            visibility: hidden;
-            transition: opacity 0.5s ease;
-        }
-        #email-popup.active {
-            display: flex !important;
-            opacity: 1 !important;
-            visibility: visible !important;
-        }
-        #contact-trigger {
-            background-color: #6f4e37;
-            color: white !important;
-            padding: 8px 20px;
-            border-radius: 25px;
-            font-weight: 600;
-            transition: all 0.3s ease;
-            cursor: pointer;
-            text-decoration: none;
-        }
-        #contact-trigger:hover {
-            background-color: #d17a22;
-        }
-               
-        .logo {
-            cursor: pointer;
-            text-decoration: none;
-            display: inline-block;
-        }
-
-        /* PREMIUM ORGANIC GALLERY CSS */
-        .premium-gallery {
-            padding: 100px 20px;
-            background-color: #faf6f0;
-            font-family: 'Poppins', sans-serif;
-            overflow: hidden;
-        }
-        .gallery-wrapper {
-            max-width: 1140px;
-            margin: 0 auto;
-            display: grid;
-            grid-template-columns: 1fr 1.5fr;
-            gap: 50px;
-            align-items: center;
-        }
-        .gallery-text-side {
-            text-align: left;
-        }
-        .mini-title {
-            font-size: 12px;
-            letter-spacing: 3px;
-            text-transform: uppercase;
-            color: #d17a22;
-            font-weight: 600;
-            display: block;
-            margin-bottom: 10px;
-        }
-        .gallery-text-side h2 {
-            font-size: 38px;
-            line-height: 1.2;
-            color: #2c1e16;
-            font-weight: 600;
-            margin-bottom: 20px;
-        }
-        .gallery-text-side p {
-            color: #7a6e67;
-            font-size: 16px;
-            line-height: 1.6;
-        }
-        .organic-grid {
-            display: grid;
-            grid-template-columns: repeat(12, 1fr);
-            position: relative;
-            height: 480px;
-        }
-        .collage-item {
-            position: absolute;
-            background: #faf6f0;
-            border-radius: 24px;
-            box-shadow: 0 20px 40px rgba(44, 30, 22, 0.06);
-            overflow: hidden;
-            cursor: pointer;
-            transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
-        }
-        .collage-item img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
-        }
-        .item-one {
-            grid-column: 1 / 8;
-            top: 0;
-            width: 100%;
-            height: 280px;
-            z-index: 2;
-        }
-        .item-two {
-            grid-column: 6 / 13;
-            top: 140px;
-            width: 100%;
-            height: 320px;
-            z-index: 3;
-        }
-        .item-three {
-            grid-column: 1 / 6;
-            bottom: -20px;
-            width: 100%;
-            height: 180px;
-            z-index: 1;
-        }
-        .collage-item:hover {
-            transform: translateY(-10px) scale(1.02);
-            box-shadow: 0 30px 60px rgba(111, 78, 55, 0.15);
-            z-index: 4;
-        }
-        .collage-item:hover img {
-            transform: scale(1.05);
-        }
-        .view-btn {
-            position: absolute;
-            top: 20px;
-            right: 20px;
-            background: rgba(255, 255, 255, 0.9);
-            width: 40px;
-            height: 40px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            opacity: 0;
-            transform: scale(0.8);
-            transition: all 0.3s ease;
-        }
-        .collage-item:hover .view-btn {
-            opacity: 1;
-            transform: scale(1);
-        }
-
-        /* LIGHTBOX STYLING */
-        .lightbox-overlay {
-            display: none;
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(0, 0, 0, 0.9);
-            z-index: 9999;
-            align-items: center;
-            justify-content: center;
-            opacity: 0;
-            transition: opacity 0.3s ease;
-        }
-        .lightbox-overlay.show {
-            display: flex;
-            opacity: 1;
-        }
-        .lightbox-content {
-            max-width: 85%;
-            max-height: 80%;
-            text-align: center;
-            position: relative;
-            animation: zoomIn 0.3s ease;
-        }
-        .lightbox-content img {
-            max-width: 100%;
-            max-height: 75vh;
-            border-radius: 12px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
-        }
-        #lightbox-caption {
-            color: white;
-            margin-top: 15px;
-            font-size: 18px;
-            font-weight: 500;
-        }
-        .lightbox-close {
-            position: absolute;
-            top: 20px;
-            right: 30px;
-            color: white;
-            font-size: 40px;
-            font-weight: bold;
-            cursor: pointer;
-            transition: 0.2s;
-        }
-        .lightbox-close:hover {
-            color: #d17a22;
-        }
-        @keyframes zoomIn {
-            from { transform: scale(0.9); opacity: 0; }
-            to { transform: scale(1); opacity: 1; }
-        }
-
-        @media (max-width: 900px) {
-            .gallery-wrapper {
-                grid-template-columns: 1fr;
-                gap: 40px;
-                text-align: center;
-            }
-            .gallery-text-side { text-align: center; }
-            .organic-grid {
-                height: auto;
-                display: flex;
-                flex-direction: column;
-                gap: 20px;
-            }
-            .collage-item {
-                position: relative;
-                top: auto !important;
-                bottom: auto !important;
-                left: auto !important;
-                height: 250px !important;
-                width: 100% !important;
-            }
-        }
-    </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Studybrew: ένα spot για διάβασμα</title>
+  <meta name="description" content="Το Studybrew είναι ένα project από φοιτητές για study-friendly καφετέριες και θέση για διάβασμα.">
+  <meta property="og:title" content="Studybrew: ένα spot για διάβασμα">
+  <meta property="og:description" content="Ένα τραπέζι, ένας καφές και λίγο περισσότερο διάβασμα.">
+  <meta property="og:image" content="images/image_main_page.jpg">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="studybrew.css">
+  <script src="script.js" defer></script>
+  <script src="cookie-consent.js" defer></script>
 </head>
-
 <body>
-
-    <nav>
-        <a href="index.html" class="logo">Study<span>brew</span></a>
-        <ul>
-            <li><a href="for-cafes.html" class="nav-btn-special">Για Καφετέριες</a></li>
-            <li><a href="#contact" id="contact-trigger">Επικοινωνία</a></li>
-            <li><a href="#features">Λειτουργίες</a></li>
-            <li><a href="about.html">About us</a></li>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="index.html">studybrew<span>.</span></a>
+      <nav aria-label="Κύρια πλοήγηση">
+        <ul class="nav-links">
+          <li><a href="#event">το event</a></li>
+          <li><a href="#how">πώς θα δουλεύει</a></li>
+          <li><a href="for-cafes.html">για καφετέριες</a></li>
+          <li><a href="#contact">επικοινωνία</a></li>
+          <li class="language-switcher">
+            <a href="index.html" hreflang="el" lang="el" aria-current="page">EL</a>
+            <span aria-hidden="true">|</span>
+            <a href="index.en.html" hreflang="en" lang="en">EN</a>
+          </li>
         </ul>
-    </nav>
-
-    <header class="hero">
-        <div class="hero-content">
-            <h1>Διάβασε στην αγαπημένη σου καφετέρια, <br><span>χωρίς το άγχος της θέσης.</span></h1>
-            <p>Κλείσε ατομικά ή ομαδικά spots στα καλύτερα study-friendly cafes της πόλης.</p>
-            <div class="cta-buttons">
-                <div class="spots-circle-container">
-                    <a href="spots.html" class="spots-circle-btn">
-                        <span class="circle-icon">☕</span>
-                        <span class="circle-text">Δες τα study<br>Spots!</span>
-                    </a>
-                </div>
-            </div>
-        </div>
-    </header>
-
-
-    <!-- PREMIUM COLLAGE GALLERY -->
-    <section class="premium-gallery">
-        <div class="gallery-wrapper">
-            <div class="gallery-text-side">
-                <span class="mini-title">The Vibe</span>
-                <h2>Στιγμές από το<br>1ο μας event.</h2>
-                <p>Διαβάσαμε, ήπιαμε καφέ και γίναμε μια παρέα στο Evmaros Bookcafe. Ήσουν εκεί; </p>
-            </div>
-            
-            <div class="organic-grid">
-                <div class="collage-item item-one" onclick="openLightbox('images/event3.jpg')">
-                    <img src="images/event3.jpg" alt="Studybrew Event 1">
-                    <div class="view-btn"><span>🔍</span></div>
-                </div>
-                <div class="collage-item item-two" onclick="openLightbox('images/event1.jpg.jpg')">
-                    <img src="images/event1.jpg.jpg" alt="Studybrew Event 2">
-                    <div class="view-btn"><span>🔍</span></div>
-                </div>
-                <div class="collage-item item-three" onclick="openLightbox('images/event4.jpg')">
-                    <img src="images/event4.jpg" alt="Studybrew Event 3">
-                    <div class="view-btn"><span>🔍</span></div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section class="app-banner">
-        <div class="banner-container">
-            <div class="banner-content">
-                <span class="banner-badge">Mobile App</span>
-                <h2>Studybrew app coming soon... </h2>
-                <p>Σύντομα διαθέσιμο σε IOS & Android.</p>
-            </div>
-        </div>
-    </section>
-
-    <section class="how-it-works-arrows">
-        <div class="step-arrow-card">
-            <div class="step-icon-wrapper">1</div>
-            <h3>Συνδέσου</h3>
-            <p>Βρες άτομα με κοινά ενδιαφέροντα.</p>
-        </div>
-        
-        <div class="flow-arrow">➜</div>
-
-        <div class="step-arrow-card">
-            <div class="step-icon-wrapper">2</div>
-            <h3>Κλείσε θέση</h3>
-            <p>Διάλεξε το αγαπημένο σου spot για διάβασμα μέσω της εφαρμογής μας.</p>
-        </div>
-
-        <div class="flow-arrow">➜</div>
-
-        <div class="step-arrow-card">
-            <div class="step-icon-wrapper">3</div>
-            <h3>Διάβασε</h3>
-            <p>Κάνε check-in και ξεκίνα ένα παραγωγικό study session μόνος ή με παρέα.</p>
-        </div>
-    </section>
-
-    <section id="features" class="features">
-        <div class="step-arrow-card">
-            <div class="step-icon-wrapper">📍</div>
-            <h3>Κοντά σου</h3>
-            <p>Βρες τραπέζι στη γειτονιά σου σε λιγότερο από 10 λεπτά.</p>
-        </div>
-
-        <div class="step-arrow-card">
-            <div class="step-icon-wrapper">🕒</div>
-            <h3>3-Hour Slots</h3>
-            <p>Κλείσε το spot σου για 3 ώρες παραγωγικού διαβάσματος.</p>
-        </div>
-
-        <div class="step-arrow-card">
-            <div class="step-icon-wrapper">☕</div>
-            <h3>Study Packages</h3>
-            <p>Ειδικές τιμές σε καφέ και σνακ για τους χρήστες μας σε επιλεγμένα καταστήματα.</p>
-        </div>
-    </section>
-
-    <div id="email-popup" class="popup-overlay">
-        <div class="popup-content">
-            <button class="close-popup" id="close-popup">&times;</button>
-            <div class="popup-inner">
-                <span class="popup-icon">☕</span>
-                <h2>Θέλεις να μαθαίνεις πρώτος για το app του Studybrew;</h2>
-                <p>Δώσε μας το email σου και θα σε ενημερώσουμε μόλις κυκλοφορήσει!</p>
-                <form action="https://formspree.io/f/mojrqqyq" method="POST" class="popup-form">
-                    <input type="email" name="email" placeholder="Το email σου εδώ..." required>
-                    <input type="hidden" name="_subject" value="New Studybrew Subscriber!">
-                    <button type="submit" class="btn-popup">Εγγραφή</button>
-                </form>
-            </div>
-        </div>
+      </nav>
     </div>
+  </header>
 
-    <section class="final-cta" id="contact">
-        <div class="cta-box">
-            <div id="form-wrapper">
-                <h2>Κάνε εγγραφή τώρα!</h2>
-                <p id="form-description">Αφήστε τα στοιχεία σας και θα επικοινωνήσουμε μαζί σας.</p>
-                
-                <form id="my-form" action="https://formspree.io/f/xgodeerv" method="POST" class="biz-form">
-                    <input type="text" name="cafe_name" placeholder="Email" required>
-                    <input type="email" name="email" placeholder="First/Last Name (Optional)">
-                    <input type="tel" name="phone" placeholder="Phone Number (Optional)">
-                    <button type="submit" id="submit-btn" class="submit-btn">Γίνε μέλος του δικτύου μας</button>
-                </form>
-
-                <div id="status-message" style="display:none; padding: 40px 0;">
-                    <div class="check-icon" style="width: 70px; height: 70px; background: #d17a22; color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px; font-size: 30px;">✓</div>
-                    <h3 style="color: #2c1e16; font-size: 24px;">Application Received!</h3>
-                    <p>We'll be in touch soon.</p>
-                </div>
-            </div>
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">από φοιτητές, για φοιτητές</p>
+          <h1>Ένα τραπέζι, ένας καφές,<br>και λίγο περισσότερο διάβασμα.</h1>
+          <p class="lead">Το Studybrew είναι το δικό μας project για να βρίσκουμε study-friendly καφετέριες και να κλείνουμε θέση, χωρίς να ψάχνουμε άσκοπα.</p>
+          <p class="hand-note">Προς το παρόν φτιάχνουμε το app. Αν θες, άφησέ μας το email σου πιο κάτω.</p>
+          <div class="hero-actions">
+            <a class="button" href="#app">Πες μας το email σου</a>
+            <a class="text-link" href="#event">Δες το πρώτο μας event</a>
+          </div>
         </div>
+        <figure class="hero-media">
+          <img src="images/image_main_page.jpg" alt="Studybrew: διάβασε στην αγαπημένη σου καφετέρια" width="1206" height="920">
+          <figcaption>Μια καφετέρια, ένα καλό απόγευμα διάβασμα.</figcaption>
+        </figure>
+      </div>
     </section>
 
-
-    <footer>
-        <p>&copy; 2026 Studybrew. Δημιουργήθηκε από φοιτητές για φοιτητές.</p>
-        <p><a href="privacy.html">Πολιτική Απορρήτου &amp; Cookies</a> ·
-            <button type="button" class="cookie-settings-link" onclick="window.sbOpenCookieSettings && window.sbOpenCookieSettings()">Ρυθμίσεις Cookies</button></p>
-        <div class="social-links">
-            <a href="mailto: infostudybrew@gmail.com" target="_blank">
-                <img src="https://s.yimg.com/fz/api/res/1.2/U1F_ApHHIZRpMD_cdmkapw--~C/YXBwaWQ9c3JjaGRkO2ZpPWZpbGw7aD00MTI7cHhvZmY9NTA7cHlvZmY9MTAwO3E9ODA7c3M9MTt3PTM4OA--/https://i.pinimg.com/736x/d5/96/65/d596650610d93c05587f4bc6ee39bfe5.jpg" alt="Gmail" class="social-icon-img">
-            </a>
-            <a href="https://instagram.com/studybrew.app" target="_blank">
-                <img src="https://up.yimg.com/ib/th/id/OIP.pYHsG5OTS9o560bpL93jvgHaHa?pid=Api&rs=1&c=1&qlt=95&w=108&h=108" alt="Instagram" class="social-icon-img">
-            </a>
-            <a href="https://www.tiktok.com/@studybrew.app?_r=1&_t=ZN-95yKE5wse2g" target="_blank">
-                 <img src="https://sp.yimg.com/ib/th/id/OIP.YBihg3khWw5WUbep0h8ghgHaHa?pid=Api&w=148&h=148&c=7&dpr=2&rs=1" alt="TikTok" class="social-icon-img">
-            </a>
-            <a href="https://www.linkedin.com/company/studybrew/" target="_blank">
-                 <img src="https://s.yimg.com/fz/api/res/1.2/J52asMvsQAme_rxjJ7QT4w--~C/YXBwaWQ9c3JjaGRkO2ZpPWZpbGw7aD00MTI7cHhvZmY9NTA7cHlvZmY9MTAwO3E9ODA7c3M9MTt3PTM4OA--/https://i.pinimg.com/736x/82/37/7b/82377b6182491c6f5feb7293e0a062d1.jpg" alt="LinkedIn" class="social-icon-img">
-            </a>
+    <section class="section event-section" id="event" aria-labelledby="event-title">
+      <div class="container">
+        <p class="eyebrow">πρώτο event</p>
+        <h2 id="event-title">Μια μέρα με καφέ και διάβασμα.</h2>
+        <p class="section-note">Διαβάσαμε, ήπιαμε καφέ και γνωριστήκαμε στο Evmaros Bookcafe. Ήσουν εκεί;</p>
+        <div class="event-grid">
+          <a class="event-photo" href="images/event3.jpg">
+            <img src="images/event3.jpg" alt="Στιγμή από το πρώτο Studybrew event" width="942" height="625" loading="lazy">
+          </a>
+          <a class="event-photo" href="images/event1.jpg.jpg">
+            <img src="images/event1.jpg.jpg" alt="Η παρέα του Studybrew στο event" width="948" height="631" loading="lazy">
+          </a>
+          <a class="event-photo" href="images/event4.jpg">
+            <img src="images/event4.jpg" alt="Καφές και διάβασμα στο Studybrew event" width="904" height="611" loading="lazy">
+          </a>
         </div>
-    </footer>
+      </div>
+    </section>
 
-    <!-- LIGHTBOX OVERLAY HTML -->
-    <div id="lightbox" class="lightbox-overlay" onclick="closeLightbox()">
-        <span class="lightbox-close">&times;</span>
-        <div class="lightbox-content" onclick="event.stopPropagation()">
-            <img id="lightbox-img" src="" alt="Large view">
-            <div id="lightbox-caption"></div>
+    <section class="section app-section" id="app" aria-labelledby="app-title">
+      <div class="container app-panel">
+        <div>
+          <p class="eyebrow">το app</p>
+          <h2 id="app-title">Θέλεις να μάθεις πρώτος;</h2>
+          <p>Θα είναι διαθέσιμο σε iOS και Android. Άφησε το email σου και θα σου στείλουμε ένα μήνυμα όταν κυκλοφορήσει. Χωρίς spam.</p>
         </div>
+        <form class="waitlist-form" action="https://formspree.io/f/mojrqqyq" method="post" data-form>
+          <input type="hidden" name="_subject" value="New Studybrew subscriber">
+          <label for="waitlist-email">Το email σου</label>
+          <div class="form-row">
+            <input id="waitlist-email" type="email" name="email" placeholder="you@example.com" autocomplete="email" required>
+            <button class="button" type="submit">Ενημέρωσέ με</button>
+          </div>
+          <p class="form-status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+
+    <section class="section" id="how" aria-labelledby="how-title">
+      <div class="container">
+        <p class="eyebrow">πώς θα δουλεύει</p>
+        <h2 id="how-title">Το απλό μέρος.</h2>
+        <ol class="steps">
+          <li class="step">
+            <span class="step-number">01</span>
+            <div>
+              <h3>Συνδέσου</h3>
+              <p>Βρες άτομα με κοινά ενδιαφέροντα και διάλεξε το αγαπημένο σου spot.</p>
+            </div>
+          </li>
+          <li class="step">
+            <span class="step-number">02</span>
+            <div>
+              <h3>Κλείσε θέση</h3>
+              <p>Διάλεξε την καφετέρια που σου ταιριάζει και κλείσε το τραπέζι σου.</p>
+            </div>
+          </li>
+          <li class="step">
+            <span class="step-number">03</span>
+            <div>
+              <h3>Διάβασε</h3>
+              <p>Κάνε check-in και ξεκίνα ένα study session μόνος ή με παρέα.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section contact-section" id="contact" aria-labelledby="contact-title">
+      <div class="container contact-grid">
+        <div>
+          <p class="eyebrow">για καφετέριες</p>
+          <h2 id="contact-title">Θες να συνεργαστούμε;</h2>
+          <p>Άφησε τα στοιχεία σου και θα επικοινωνήσουμε μαζί σου. Ή γράψε μας απευθείας στο <a href="mailto:infostudybrew@gmail.com">infostudybrew@gmail.com</a>.</p>
+        </div>
+        <form class="contact-form" action="https://formspree.io/f/xgodeerv" method="post" data-form>
+          <input type="hidden" name="_subject" value="New Studybrew cafe partnership request">
+          <div class="field">
+            <label for="cafe-name">Καφετέρια / επιχείρηση</label>
+            <input id="cafe-name" type="text" name="cafe_name" autocomplete="organization" required>
+          </div>
+          <div class="field">
+            <label for="cafe-email">Email</label>
+            <input id="cafe-email" type="email" name="email" autocomplete="email" required>
+          </div>
+          <div class="field">
+            <label for="cafe-phone">Τηλέφωνο <span>(προαιρετικό)</span></label>
+            <input id="cafe-phone" type="tel" name="phone" autocomplete="tel">
+          </div>
+          <button class="button" type="submit">Γίνε μέλος του δικτύου μας</button>
+          <p class="form-status" role="status" aria-live="polite"></p>
+          <p class="form-privacy">Δες την <a href="privacy.html">πολιτική απορρήτου</a> πριν στείλεις.</p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <dialog class="photo-viewer" id="photo-viewer" aria-label="Φωτογραφία">
+    <button class="photo-close" type="button" aria-label="Κλείσιμο">X</button>
+    <img src="" alt="">
+  </dialog>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <a class="brand" href="index.html">studybrew<span>.</span></a>
+        <p>Δημιουργήθηκε από φοιτητές για φοιτητές.</p>
+      </div>
+      <div class="footer-links">
+        <a href="https://instagram.com/studybrew.app" target="_blank" rel="noreferrer">Instagram</a>
+        <a href="https://www.tiktok.com/@studybrew.app" target="_blank" rel="noreferrer">TikTok</a>
+        <a href="https://www.linkedin.com/company/studybrew/" target="_blank" rel="noreferrer">LinkedIn</a>
+        <a href="mailto:infostudybrew@gmail.com">Email</a>
+      </div>
+      <div class="footer-legal">
+        <a href="privacy.html">Πολιτική Απορρήτου</a>
+        <button type="button" class="cookie-settings-link" data-cookie-settings>Ρυθμίσεις Cookies</button>
+        <span>&copy; <span data-year>2026</span> Studybrew</span>
+      </div>
     </div>
-
-   <script src="script.js"></script>
-   
-   <!-- LIGHTBOX JAVASCRIPT -->
-   <script>
-        function openLightbox(imageSrc, captionText) {
-            const lightbox = document.getElementById('lightbox');
-            const lightboxImg = document.getElementById('lightbox-img');
-            const lightboxCaption = document.getElementById('lightbox-caption');
-            
-            lightboxImg.src = imageSrc;
-            lightboxCaption.textContent = captionText;
-            lightbox.classList.add('show');
-        }
-
-        function closeLightbox() {
-            const lightbox = document.getElementById('lightbox');
-            lightbox.classList.remove('show');
-        }
-   </script>
-   <script src="cookie-consent.js"></script>
+  </footer>
 </body>
 </html>

@@ -1,88 +1,74 @@
-document.addEventListener('DOMContentLoaded', function() {
-    const popup = document.getElementById('email-popup');
-    const closeBtn = document.getElementById('close-popup');
-    const contactBtn = document.getElementById('contact-trigger');
-    const form = popup.querySelector('form');
+const isEnglish = document.documentElement.lang === 'en';
+const formMessages = isEnglish ? {
+  sending: 'Sending...',
+  success: "Thank you! We'll be in touch soon.",
+  error: 'Something went wrong. Please try again or email us at infostudybrew@gmail.com.'
+} : {
+  sending: 'Στέλνεται...',
+  success: 'Ευχαριστούμε! Θα επικοινωνήσουμε μαζί σου σύντομα.',
+  error: 'Κάτι πήγε στραβά. Δοκίμασε ξανά ή γράψε μας στο infostudybrew@gmail.com.'
+};
 
+const forms = document.querySelectorAll('form[data-form]');
 
-    const openPopup = () => {
-        if (popup) {
-            popup.classList.add('active');
-        }
-    };
+forms.forEach((form) => {
+  const button = form.querySelector('button[type="submit"]');
+  const status = form.querySelector('.form-status');
+  const buttonLabel = button.textContent;
 
-    // Συνάρτηση για κλείσιμο
-    const closePopup = () => {
-        if (popup) {
-            popup.classList.remove('active');
-        }
-    };
+  form.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    button.disabled = true;
+    button.textContent = formMessages.sending;
+    status.textContent = '';
+    status.removeAttribute('data-state');
 
-   
-    setTimeout(openPopup, 2000);
+    try {
+      const response = await fetch(form.action, {
+        method: 'POST',
+        body: new FormData(form),
+        headers: { Accept: 'application/json' }
+      });
 
-  
+      if (!response.ok) {
+        throw new Error('Form submission failed');
+      }
 
-    
-    if (closeBtn) {
-        closeBtn.addEventListener('click', closePopup);
+      form.reset();
+      status.dataset.state = 'success';
+      status.textContent = formMessages.success;
+    } catch (error) {
+      status.dataset.state = 'error';
+      status.textContent = formMessages.error;
+    } finally {
+      button.disabled = false;
+      button.textContent = buttonLabel;
     }
+  });
+});
 
-  
-    window.addEventListener('click', (e) => {
-        if (e.target === popup) {
-            closePopup();
-        }
-    });
+document.querySelectorAll('[data-year]').forEach((element) => {
+  element.textContent = new Date().getFullYear();
+});
 
-    
-    if (form) {
-        form.addEventListener("submit", async function(event) {
-            event.preventDefault();
-            const status = form.querySelector('.btn-popup');
-            const data = new FormData(event.target);
-            
-            status.innerHTML = "Στέλνεται...";
-            status.disabled = true;
+const photoViewer = document.querySelector('#photo-viewer');
+const photoViewerImage = photoViewer?.querySelector('img');
+const photoClose = photoViewer?.querySelector('.photo-close');
 
-            fetch(event.target.action, {
-                method: form.method,
-                body: data,
-                headers: { 'Accept': 'application/json' }
-            }).then(response => {
-                if (response.ok) {
-                    status.innerHTML = "Επιτυχία! 🎉";
-                    setTimeout(() => {
-                        closePopup();
-                        status.innerHTML = "Εγγραφή";
-                        status.disabled = false;
-                        form.reset(); // Καθαρισμός της φόρμας
-                    }, 1500);
-                } else {
-                    alert("Ωχ! Κάτι πήγε στραβά.");
-                    status.innerHTML = "Εγγραφή";
-                    status.disabled = false;
-                }
-            }).catch(() => {
-                alert("Σφάλμα σύνδεσης.");
-                status.innerHTML = "Εγγραφή";
-                status.disabled = false;
-            });
-        });
-    }
+document.querySelectorAll('.event-photo').forEach((photo) => {
+  photo.addEventListener('click', (event) => {
+    if (!photoViewer || !photoViewerImage) return;
+    event.preventDefault();
+    photoViewerImage.src = photo.href;
+    photoViewerImage.alt = photo.querySelector('img').alt;
+    photoViewer.showModal();
+  });
+});
 
-   
-    window.addEventListener('scroll', function() {
-        const nav = document.querySelector('nav');
-        if (nav) {
-            if (window.scrollY > 50) {
-                nav.style.background = '#fff';
-                nav.style.padding = '10px 10%';
-                nav.style.boxShadow = '0 2px 10px rgba(0,0,0,0.1)';
-            } else {
-                nav.style.padding = '20px 10%';
-                nav.style.boxShadow = '0 2px 5px rgba(0,0,0,0.1)';
-            }
-        }
-    });
+photoClose?.addEventListener('click', () => photoViewer.close());
+photoViewer?.addEventListener('click', (event) => {
+  if (event.target === photoViewer) photoViewer.close();
+});
+photoViewer?.addEventListener('close', () => {
+  photoViewerImage?.removeAttribute('src');
 });
