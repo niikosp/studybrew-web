@@ -63,11 +63,28 @@
     gtag('config', gaMeasurementId);
   }
 
+  function deleteAnalyticsCookies() {
+    const hostParts = window.location.hostname.split('.');
+    const domains = hostParts.map((_, index) => hostParts.slice(index).join('.'));
+
+    document.cookie.split(';').forEach((cookie) => {
+      const name = cookie.split('=')[0].trim();
+      if (name !== '_ga' && !name.startsWith('_ga_')) return;
+
+      const expired = `${name}=; Max-Age=0; path=/`;
+      document.cookie = expired;
+      domains.forEach((domain) => {
+        document.cookie = `${expired}; domain=${domain}`;
+      });
+    });
+  }
+
   function disableGoogleAnalytics() {
     setAnalyticsDisabled(true);
     if (window.gtag) {
       window.gtag('consent', 'update', { analytics_storage: 'denied' });
     }
+    deleteAnalyticsCookies();
   }
 
   function hideBanner() {
