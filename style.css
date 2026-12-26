@@ -1550,7 +1550,7 @@ footer {
     color: #d17a22;
 }
 
-.legal-page .cookie-settings-link {
+.legal-page .sb-choices-link {
     background: none;
     border: none;
     color: #d17a22;
@@ -1561,7 +1561,7 @@ footer {
 }
 
 /* --- COOKIE CONSENT BANNER --- */
-#cookie-consent-banner {
+#sb-choices-banner {
     position: fixed;
     left: 0;
     right: 0;
@@ -1572,7 +1572,7 @@ footer {
     box-shadow: 0 -2px 15px rgba(0,0,0,0.25);
 }
 
-.cookie-consent-inner {
+.sb-choices-inner {
     max-width: 1100px;
     margin: 0 auto;
     padding: 18px 24px;
@@ -1583,25 +1583,25 @@ footer {
     gap: 16px;
 }
 
-.cookie-consent-inner p {
+.sb-choices-inner p {
     margin: 0;
     font-size: 0.9rem;
     line-height: 1.5;
     flex: 1 1 320px;
 }
 
-.cookie-consent-inner a {
+.sb-choices-inner a {
     color: #f2b06d;
     text-decoration: underline;
 }
 
-.cookie-consent-actions {
+.sb-choices-actions {
     display: flex;
     gap: 10px;
     flex: 0 0 auto;
 }
 
-.cookie-btn {
+.sb-choices-btn {
     padding: 9px 20px;
     border-radius: 20px;
     font-weight: 600;
@@ -1611,32 +1611,32 @@ footer {
     transition: background-color 0.2s ease, color 0.2s ease;
 }
 
-.cookie-btn-primary {
+.sb-choices-btn-primary {
     background-color: #d17a22;
     color: white;
 }
 
-.cookie-btn-primary:hover {
+.sb-choices-btn-primary:hover {
     background-color: #b3651a;
 }
 
-.cookie-btn-secondary {
+.sb-choices-btn-secondary {
     background-color: transparent;
     color: #fcfaf8;
     border: 1px solid #6f4e37;
 }
 
-.cookie-btn-secondary:hover {
+.sb-choices-btn-secondary:hover {
     background-color: #3d2b1f;
 }
 
 @media (max-width: 600px) {
-    .cookie-consent-inner {
+    .sb-choices-inner {
         flex-direction: column;
         align-items: stretch;
         text-align: center;
     }
-    .cookie-consent-actions {
+    .sb-choices-actions {
         justify-content: center;
     }
 }

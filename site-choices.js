@@ -71,31 +71,31 @@
   }
 
   function hideBanner() {
-    const banner = document.getElementById('cookie-consent-banner');
+    const banner = document.getElementById('sb-choices-banner');
     if (banner) banner.remove();
   }
 
   function buildBanner() {
     const banner = document.createElement('div');
-    banner.id = 'cookie-consent-banner';
+    banner.id = 'sb-choices-banner';
     banner.setAttribute('role', 'dialog');
     banner.setAttribute('aria-live', 'polite');
     banner.setAttribute('aria-label', bannerCopy.ariaLabel);
     banner.innerHTML =
-      '<div class="cookie-consent-inner"><p>' + bannerCopy.message +
+      '<div class="sb-choices-inner"><p>' + bannerCopy.message +
       ' <a href="' + bannerCopy.privacyUrl + '">' + bannerCopy.privacyLink + '</a>.</p>' +
-      '<div class="cookie-consent-actions">' +
-      '<button type="button" id="cookie-consent-reject" class="cookie-btn cookie-btn-secondary">' + bannerCopy.reject + '</button>' +
-      '<button type="button" id="cookie-consent-accept" class="cookie-btn cookie-btn-primary">' + bannerCopy.accept + '</button>' +
+      '<div class="sb-choices-actions">' +
+      '<button type="button" id="sb-choices-reject" class="sb-choices-btn sb-choices-btn-secondary">' + bannerCopy.reject + '</button>' +
+      '<button type="button" id="sb-choices-accept" class="sb-choices-btn sb-choices-btn-primary">' + bannerCopy.accept + '</button>' +
       '</div></div>';
     document.body.appendChild(banner);
 
-    banner.querySelector('#cookie-consent-accept').addEventListener('click', () => {
+    banner.querySelector('#sb-choices-accept').addEventListener('click', () => {
       setConsent('granted');
       loadGoogleAnalytics();
       hideBanner();
     });
-    banner.querySelector('#cookie-consent-reject').addEventListener('click', () => {
+    banner.querySelector('#sb-choices-reject').addEventListener('click', () => {
       setConsent('denied');
       disableGoogleAnalytics();
       hideBanner();
@@ -103,13 +103,13 @@
   }
 
   function showBanner() {
-    if (!document.getElementById('cookie-consent-banner')) buildBanner();
+    if (!document.getElementById('sb-choices-banner')) buildBanner();
   }
 
   window.sbOpenCookieSettings = showBanner;
 
   document.addEventListener('DOMContentLoaded', () => {
-    document.querySelectorAll('[data-cookie-settings]').forEach((button) => {
+    document.querySelectorAll('[data-sb-choices]').forEach((button) => {
       button.addEventListener('click', showBanner);
     });
 
